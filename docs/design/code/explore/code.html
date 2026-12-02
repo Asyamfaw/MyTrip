@@ -1,0 +1,383 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyTrip — Explore</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-blue': '#1677E8',
+        'primary': '#0F62C9',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F2FD',
+        'on-primary-container': '#002F65',
+        'secondary': '#00B8D9',
+        'on-secondary': '#001F27',
+        'secondary-container': '#D9F5FF',
+        'on-secondary-container': '#003641',
+        'background': '#F5F8FC',
+        'on-background': '#172B4D',
+        'surface': '#FFFFFF',
+        'on-surface': '#172B4D',
+        'surface-container': '#EFF4FA',
+        'surface-container-low': '#F8FAFD',
+        'on-surface-variant': '#4E5D73',
+        'muted-text': '#5A687C',
+        'outline': '#D5DFEC',
+        'outline-variant': '#E6ECF5',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#F59E0B',
+        'on-warning': '#172B4D',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-background flex flex-col relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-surface px-gutter-lg pt-gutter-lg pb-gutter-md border-b border-outline-variant sticky top-0 z-20">
+      <div class="flex items-center justify-between mb-gutter-md">
+        <h1 class="font-headline text-headline-lg text-on-surface">Explore</h1>
+        <button id="sort-toggle" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container text-on-surface font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-primary" style="font-size: 16px;">swap_vert</span>
+          <span id="sort-label">Terpopuler</span>
+        </button>
+      </div>
+
+      <!-- Search Field -->
+      <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" onsubmit="return false;" class="w-full flex items-center gap-gutter-sm bg-surface-container-low border border-outline rounded-lg px-3.5 py-2.5 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary-container mb-gutter-md">
+        <span class="material-symbols-outlined text-primary" style="font-size: 20px;" aria-hidden="true">search</span>
+        <input id="explore-search" type="search" aria-label="Cari destinasi wisata" placeholder="Cari destinasi atau kota..." class="w-full bg-transparent border-0 p-0 text-body-md text-on-surface placeholder:text-muted-text focus:ring-0">
+      </form>
+
+      <!-- Horizontal Category Filter Chips -->
+      <div id="category-chips" class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar pb-1">
+        <button type="button" data-category="Semua" aria-pressed="true" class="chip-btn px-4 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md whitespace-nowrap">Semua</button>
+        <button type="button" data-category="Alam" aria-pressed="false" class="chip-btn px-4 py-1.5 rounded-full bg-surface border border-outline text-on-surface font-label text-label-md whitespace-nowrap">Alam</button>
+        <button type="button" data-category="Pantai" aria-pressed="false" class="chip-btn px-4 py-1.5 rounded-full bg-surface border border-outline text-on-surface font-label text-label-md whitespace-nowrap">Pantai</button>
+        <button type="button" data-category="Pegunungan" aria-pressed="false" class="chip-btn px-4 py-1.5 rounded-full bg-surface border border-outline text-on-surface font-label text-label-md whitespace-nowrap">Pegunungan</button>
+        <button type="button" data-category="Sejarah" aria-pressed="false" class="chip-btn px-4 py-1.5 rounded-full bg-surface border border-outline text-on-surface font-label text-label-md whitespace-nowrap">Sejarah</button>
+        <button type="button" data-category="Budaya" aria-pressed="false" class="chip-btn px-4 py-1.5 rounded-full bg-surface border border-outline text-on-surface font-label text-label-md whitespace-nowrap">Budaya</button>
+        <button type="button" data-category="Hiburan" aria-pressed="false" class="chip-btn px-4 py-1.5 rounded-full bg-surface border border-outline text-on-surface font-label text-label-md whitespace-nowrap">Hiburan</button>
+      </div>
+    </header>
+
+    <!-- Main Destination List -->
+    <main class="flex-1 px-gutter-lg pt-gutter-lg pb-24 flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <p id="result-count" class="font-body text-body-sm text-muted-text">Menampilkan 6 destinasi</p>
+      </div>
+
+      <div id="destination-list" class="flex flex-col gap-gutter-md">
+        <!-- Item 1 -->
+        <a href="../destination-detail/DestinationDetail.html" data-cat="Sejarah" data-name="Candi Borobudur Magelang" data-price="50000" class="dest-card bg-surface rounded-lg border border-outline-variant overflow-hidden shadow-sm hover:border-primary transition-colors duration-state-change flex flex-col">
+          <div class="relative h-44 w-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDTe1lqfQZt516_i35sWX3Q0rQ6LuY3M0oT-N1kpnJJPgdDiV4nIH_5MKdnAG0yJpQ2t5PnqGhLzwxJCLJ43bDftWqQwL47dwFh1PfBtfCsGo16vBctVi2UuNmBwhEZOveO4bbgrs2BbDx7F1uBLm6RHGWuy0XqRZjxUELZxLmbI3Yyh_LNgstCuYGMmyR8c3qeh_HaakAcISjQfOQVBBQsR6T4eu-OeXCIEXR_5nkku5k" alt="Candi Borobudur" class="w-full h-full object-cover">
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-surface/95 text-on-surface font-label text-label-sm">Sejarah</span>
+            <span class="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface/95 text-on-surface font-label text-label-sm">
+              <span class="material-symbols-outlined text-warning" style="font-size: 14px; font-variation-settings: &#39;FILL&#39; 1;">star</span>
+              4.9
+            </span>
+          </div>
+          <div class="p-gutter-lg flex items-end justify-between gap-gutter-md">
+            <div>
+              <h2 class="font-title text-title-md text-on-surface">Candi Borobudur</h2>
+              <p class="font-body text-body-sm text-muted-text flex items-center gap-1 mt-0.5">
+                <span class="material-symbols-outlined text-primary" style="font-size: 14px;">location_on</span>
+                Magelang, Jawa Tengah
+              </p>
+            </div>
+            <div class="text-right">
+              <span class="font-body text-label-sm text-muted-text block">Mulai dari</span>
+              <span class="font-title text-title-md text-primary tabular-nums">Rp 50.000</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Item 2 -->
+        <a href="../destination-detail/DestinationDetail.html" data-cat="Pantai" data-name="Pantai Kuta Bali" data-price="25000" class="dest-card bg-surface rounded-lg border border-outline-variant overflow-hidden shadow-sm hover:border-primary transition-colors duration-state-change flex flex-col">
+          <div class="relative h-44 w-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA4GnRlUs9VFykYMHkeUp25doeDdvbqO3I6wM_veV8q2JHI2-FvZSAU-0pcWKxF9tKjlrYadp2iM_fi6QHZJX3sO4V_lht2igd7jeXre_qZpW4VlpDhA39J7QBk1V-nABCIrs5aiHcUHeROzNeOFrRJ-7hVdPFBX61pLaKAT4YeTs81hB3vaklJRl8FnvWcYnYHlz3x1UpoHTUaE3UknsNjue92-PZxkMboYlb84SrtRA" alt="Pantai Kuta" class="w-full h-full object-cover">
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-surface/95 text-on-surface font-label text-label-sm">Pantai</span>
+            <span class="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface/95 text-on-surface font-label text-label-sm">
+              <span class="material-symbols-outlined text-warning" style="font-size: 14px; font-variation-settings: &#39;FILL&#39; 1;">star</span>
+              4.6
+            </span>
+          </div>
+          <div class="p-gutter-lg flex items-end justify-between gap-gutter-md">
+            <div>
+              <h2 class="font-title text-title-md text-on-surface">Pantai Kuta</h2>
+              <p class="font-body text-body-sm text-muted-text flex items-center gap-1 mt-0.5">
+                <span class="material-symbols-outlined text-primary" style="font-size: 14px;">location_on</span>
+                Badung, Bali
+              </p>
+            </div>
+            <div class="text-right">
+              <span class="font-body text-label-sm text-muted-text block">Mulai dari</span>
+              <span class="font-title text-title-md text-primary tabular-nums">Rp 25.000</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Item 3 -->
+        <a href="../destination-detail/DestinationDetail.html" data-cat="Pegunungan" data-name="Gunung Bromo Jawa Timur" data-price="150000" class="dest-card bg-surface rounded-lg border border-outline-variant overflow-hidden shadow-sm hover:border-primary transition-colors duration-state-change flex flex-col">
+          <div class="relative h-44 w-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAsuf_NiWVY_-liEleveXBCKj0LTTwIqR-jbHHSjvJHs-U04MKEZQeEY7MhA6aESydCSjXapNe5qiU62ZYVfDGw50f0IsQrxnfuE_xQ0lxSpf3UnEjo8q5kQJAguAfHESt7CmLgjEk_CeMAu0SCNXvwleoWCrYFG86blMS4M-2wXId8V22bk8n0-MbF2sBn8lEXQ2sb8ENFJZ0jY1fpDQrxkuTgWdUtPA6qg9Cnbg" alt="Gunung Bromo" class="w-full h-full object-cover">
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-surface/95 text-on-surface font-label text-label-sm">Pegunungan</span>
+            <span class="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface/95 text-on-surface font-label text-label-sm">
+              <span class="material-symbols-outlined text-warning" style="font-size: 14px; font-variation-settings: &#39;FILL&#39; 1;">star</span>
+              4.9
+            </span>
+          </div>
+          <div class="p-gutter-lg flex items-end justify-between gap-gutter-md">
+            <div>
+              <h2 class="font-title text-title-md text-on-surface">Gunung Bromo</h2>
+              <p class="font-body text-body-sm text-muted-text flex items-center gap-1 mt-0.5">
+                <span class="material-symbols-outlined text-primary" style="font-size: 14px;">location_on</span>
+                Probolinggo, Jawa Timur
+              </p>
+            </div>
+            <div class="text-right">
+              <span class="font-body text-label-sm text-muted-text block">Mulai dari</span>
+              <span class="font-title text-title-md text-primary tabular-nums">Rp 150.000</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Item 4 -->
+        <a href="../destination-detail/DestinationDetail.html" data-cat="Alam" data-name="Danau Toba Sumatera Utara" data-price="40000" class="dest-card bg-surface rounded-lg border border-outline-variant overflow-hidden shadow-sm hover:border-primary transition-colors duration-state-change flex flex-col">
+          <div class="relative h-44 w-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA8tOa784NndJxLCwJbgKr9FzSC2EWkCQ1ON9JsSxF-oYkzsgXwD0egvcGRlyL3-GpTwLgVbFwOAtqE4LDbY1IQ_wksKToc-p5xj0su624J8kLhMM9xdGvzYunwQuamKcUJDnTBs1WxL68lDt5Cpw9MBfpF2OU8T7DWC0yULJx3QyVCWldb7TUaN9IO-j4nmfjJ7EX6BpkLwrRKtjsAoAF4mFvfzkG8H0Oxal6jHFtXok4" alt="Danau Toba" class="w-full h-full object-cover">
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-surface/95 text-on-surface font-label text-label-sm">Alam</span>
+            <span class="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface/95 text-on-surface font-label text-label-sm">
+              <span class="material-symbols-outlined text-warning" style="font-size: 14px; font-variation-settings: &#39;FILL&#39; 1;">star</span>
+              4.7
+            </span>
+          </div>
+          <div class="p-gutter-lg flex items-end justify-between gap-gutter-md">
+            <div>
+              <h2 class="font-title text-title-md text-on-surface">Danau Toba</h2>
+              <p class="font-body text-body-sm text-muted-text flex items-center gap-1 mt-0.5">
+                <span class="material-symbols-outlined text-primary" style="font-size: 14px;">location_on</span>
+                Samosir, Sumatera Utara
+              </p>
+            </div>
+            <div class="text-right">
+              <span class="font-body text-label-sm text-muted-text block">Mulai dari</span>
+              <span class="font-title text-title-md text-primary tabular-nums">Rp 40.000</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Item 5 -->
+        <a href="../destination-detail/DestinationDetail.html" data-cat="Budaya" data-name="Candi Prambanan Yogyakarta" data-price="50000" class="dest-card bg-surface rounded-lg border border-outline-variant overflow-hidden shadow-sm hover:border-primary transition-colors duration-state-change flex flex-col">
+          <div class="relative h-44 w-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBukqS-aXmIGLusBazDT_iWBK758nhXpIIjkOmnVn016bDOMBcd8urrfxfHZkkp_xezVCYDZQ16AtG5QdQLRcb2NLHx9NJ7el7XWkTwGmkaBfSWgCZwa-8nhbAFY0JqBW6CcE6HovKVVL2rDU6uy1goTnWAZhTXNkFvBHLOgNCBFttWaXVcF_8mUBRdUCdwlIzm1yQLv1WupX-tVDpBKHMYB5SqUbFODWCTmRWlARTpbKI" alt="Candi Prambanan" class="w-full h-full object-cover">
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-surface/95 text-on-surface font-label text-label-sm">Budaya</span>
+            <span class="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface/95 text-on-surface font-label text-label-sm">
+              <span class="material-symbols-outlined text-warning" style="font-size: 14px; font-variation-settings: &#39;FILL&#39; 1;">star</span>
+              4.8
+            </span>
+          </div>
+          <div class="p-gutter-lg flex items-end justify-between gap-gutter-md">
+            <div>
+              <h2 class="font-title text-title-md text-on-surface">Candi Prambanan</h2>
+              <p class="font-body text-body-sm text-muted-text flex items-center gap-1 mt-0.5">
+                <span class="material-symbols-outlined text-primary" style="font-size: 14px;">location_on</span>
+                Sleman, Yogyakarta
+              </p>
+            </div>
+            <div class="text-right">
+              <span class="font-body text-label-sm text-muted-text block">Mulai dari</span>
+              <span class="font-title text-title-md text-primary tabular-nums">Rp 50.000</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Item 6 -->
+        <a href="../destination-detail/DestinationDetail.html" data-cat="Alam" data-name="Raja Ampat Papua Barat Daya" data-price="350000" class="dest-card bg-surface rounded-lg border border-outline-variant overflow-hidden shadow-sm hover:border-primary transition-colors duration-state-change flex flex-col">
+          <div class="relative h-44 w-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBMX6Cwugkf3xlw898veTUjFo_MHBJd6IYbxRsEgaOhSzpdMS-NpGNZL2tyyG41WhTC6mv-MLMg8aAYfAEzCwO_Rgh2FQ3bJcba0owVO1QqlJ5p7-OZU4G_thXzUMaKEtDf2XeEn8G5AAC_BerjReUlq4FUkcfkTY2lxz-SsNZkk6kYDnhENws9O7jpQlHmpspIk_T4sYsjWWu-yKM-YwFvldk_Dofb10-x1qPjO79EkyPn" alt="Raja Ampat" class="w-full h-full object-cover">
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-surface/95 text-on-surface font-label text-label-sm">Alam</span>
+            <span class="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface/95 text-on-surface font-label text-label-sm">
+              <span class="material-symbols-outlined text-warning" style="font-size: 14px; font-variation-settings: &#39;FILL&#39; 1;">star</span>
+              4.9
+            </span>
+          </div>
+          <div class="p-gutter-lg flex items-end justify-between gap-gutter-md">
+            <div>
+              <h2 class="font-title text-title-md text-on-surface">Raja Ampat</h2>
+              <p class="font-body text-body-sm text-muted-text flex items-center gap-1 mt-0.5">
+                <span class="material-symbols-outlined text-primary" style="font-size: 14px;">location_on</span>
+                Papua Barat Daya
+              </p>
+            </div>
+            <div class="text-right">
+              <span class="font-body text-label-sm text-muted-text block">Mulai dari</span>
+              <span class="font-title text-title-md text-primary tabular-nums">Rp 350.000</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav aria-label="Navigasi Utama" class="fixed bottom-0 inset-x-0 max-w-md mx-auto z-30 bg-surface border-t border-outline-variant shadow-[0_-4px_16px_rgba(23,43,77,0.06)] px-2 py-2 grid grid-cols-5 items-center">
+      <a href="../home/Home.html" class="flex flex-col items-center gap-0.5 py-1 text-muted-text hover:text-on-surface">
+        <span class="material-symbols-outlined" style="font-size: 22px;">home</span>
+        <span class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="../explore/Explore.html" aria-current="page" class="flex flex-col items-center gap-0.5 py-1 text-primary">
+        <span class="material-symbols-outlined" style="font-size: 22px; font-variation-settings: &#39;FILL&#39; 1;">explore</span>
+        <span class="font-label text-label-sm font-semibold">Explore</span>
+      </a>
+      <a href="../wishlist/Wishlist.html" class="flex flex-col items-center gap-0.5 py-1 text-muted-text hover:text-on-surface">
+        <span class="material-symbols-outlined" style="font-size: 22px;">favorite</span>
+        <span class="font-label text-label-sm">Wishlist</span>
+      </a>
+      <a href="../my-trip/MyTrip.html" class="flex flex-col items-center gap-0.5 py-1 text-muted-text hover:text-on-surface">
+        <span class="material-symbols-outlined" style="font-size: 22px;">luggage</span>
+        <span class="font-label text-label-sm">My Trip</span>
+      </a>
+      <a href="../profile/Profile.html" class="flex flex-col items-center gap-0.5 py-1 text-muted-text hover:text-on-surface">
+        <span class="material-symbols-outlined" style="font-size: 22px;">person</span>
+        <span class="font-label text-label-sm">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const chips = document.querySelectorAll('.chip-btn');
+      const cards = Array.from(document.querySelectorAll('.dest-card'));
+      const searchInput = document.getElementById('explore-search');
+      const countEl = document.getElementById('result-count');
+      const sortBtn = document.getElementById('sort-toggle');
+      const sortLabel = document.getElementById('sort-label');
+      const list = document.getElementById('destination-list');
+      let activeCat = 'Semua';
+      let sortAsc = false;
+
+      function applyFilter() {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        let visible = 0;
+        cards.forEach((card) => {
+          const catMatch = activeCat === 'Semua' || card.dataset.cat === activeCat;
+          const textMatch = !q || card.dataset.name.toLowerCase().includes(q);
+          const show = catMatch && textMatch;
+          card.classList.toggle('hidden', !show);
+          if (show) visible++;
+        });
+        countEl.textContent = `Menampilkan ${visible} destinasi`;
+      }
+
+      chips.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.dataset.category;
+          chips.forEach((c) => {
+            const active = c === btn;
+            c.setAttribute('aria-pressed', active ? 'true' : 'false');
+            c.className = active
+              ? 'chip-btn px-4 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md whitespace-nowrap'
+              : 'chip-btn px-4 py-1.5 rounded-full bg-surface border border-outline text-on-surface font-label text-label-md whitespace-nowrap';
+          });
+          applyFilter();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilter);
+
+      sortBtn.addEventListener('click', () => {
+        sortAsc = !sortAsc;
+        sortLabel.textContent = sortAsc ? 'Harga Terendah' : 'Terpopuler';
+        const sorted = [...cards].sort((a, b) =>
+          sortAsc ? Number(a.dataset.price) - Number(b.dataset.price) : Number(b.dataset.price) - Number(a.dataset.price)
+        );
+        sorted.forEach((c) => list.appendChild(c));
+      });
+    })();
+  </script>
+
+
+</body></html>

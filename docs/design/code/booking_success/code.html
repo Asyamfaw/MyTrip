@@ -1,0 +1,171 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyTrip — Booking Success</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-blue': '#1677E8',
+        'primary': '#0F62C9',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F2FD',
+        'on-primary-container': '#002F65',
+        'secondary': '#00B8D9',
+        'on-secondary': '#001F27',
+        'secondary-container': '#D9F5FF',
+        'on-secondary-container': '#003641',
+        'background': '#F5F8FC',
+        'on-background': '#172B4D',
+        'surface': '#FFFFFF',
+        'on-surface': '#172B4D',
+        'surface-container': '#EFF4FA',
+        'surface-container-low': '#F8FAFD',
+        'on-surface-variant': '#4E5D73',
+        'muted-text': '#5A687C',
+        'outline': '#D5DFEC',
+        'outline-variant': '#E6ECF5',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#F59E0B',
+        'on-warning': '#172B4D',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-background px-gutter-lg py-gutter-xl flex flex-col justify-between gap-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Success Hero & Summary -->
+    <main class="flex-1 flex flex-col items-center justify-center gap-gutter-xl">
+      <div class="flex flex-col items-center text-center gap-gutter-md">
+        <div class="w-20 h-20 rounded-full bg-success-container text-success flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined" style="font-size: 44px; font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+        </div>
+        <div>
+          <h1 class="font-headline text-headline-lg text-on-surface">Booking Berhasil!</h1>
+          <p class="font-body text-body-md text-on-surface-variant mt-1 max-w-xs text-pretty">
+            Tiket perjalananmu sudah dikonfirmasi dan siap digunakan saat berkunjung.
+          </p>
+        </div>
+      </div>
+
+      <!-- Receipt Card -->
+      <section aria-label="Detail Tiket" class="w-full bg-surface rounded-lg border border-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between pb-gutter-md border-b border-outline-variant">
+          <span class="font-body text-body-sm text-muted-text">Booking ID</span>
+          <span class="font-mono text-mono-md text-on-primary-container bg-primary-container px-2.5 py-1 rounded-md">MYT-2026-8492</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm text-body-md">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-muted-text">Destinasi</span>
+            <span class="font-title text-title-sm text-on-surface text-right">Candi Borobudur</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-muted-text">Tanggal Kunjungan</span>
+            <span class="font-medium text-on-surface tabular-nums">20 Des 2026</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-muted-text">Jumlah Pengunjung</span>
+            <span class="font-medium text-on-surface">2 Pengunjung</span>
+          </div>
+        </div>
+
+        <div class="pt-gutter-md border-t border-outline-variant flex items-center justify-between">
+          <span class="font-title text-title-md text-on-surface">Total Pembayaran</span>
+          <span class="font-headline text-headline-md text-on-success-container tabular-nums">Rp 105.000</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Action Buttons -->
+    <footer class="flex flex-col gap-gutter-md">
+      <a href="../my-trip/MyTrip.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center px-6 py-3.5 rounded-lg bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-brand-blue transition-colors duration-state-change">
+        <span data-design-text-token="label-lg">Lihat My Trip</span>
+      </a>
+      <a href="../home/Home.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center px-6 py-3.5 rounded-lg bg-primary-container text-on-primary-container font-label text-label-lg hover:bg-outline-variant transition-colors duration-state-change">
+        <span data-design-text-token="label-lg">Kembali ke Home</span>
+      </a>
+    </footer>
+
+  </div>
+
+
+</body></html>

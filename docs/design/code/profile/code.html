@@ -1,0 +1,228 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyTrip — Profile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-blue': '#1677E8',
+        'primary': '#0F62C9',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F2FD',
+        'on-primary-container': '#002F65',
+        'secondary': '#00B8D9',
+        'on-secondary': '#001F27',
+        'secondary-container': '#D9F5FF',
+        'on-secondary-container': '#003641',
+        'background': '#F5F8FC',
+        'on-background': '#172B4D',
+        'surface': '#FFFFFF',
+        'on-surface': '#172B4D',
+        'surface-container': '#EFF4FA',
+        'surface-container-low': '#F8FAFD',
+        'on-surface-variant': '#4E5D73',
+        'muted-text': '#5A687C',
+        'outline': '#D5DFEC',
+        'outline-variant': '#E6ECF5',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#F59E0B',
+        'on-warning': '#172B4D',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-background flex flex-col relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-surface px-gutter-lg pt-gutter-lg pb-gutter-lg border-b border-outline-variant">
+      <h1 class="font-headline text-headline-lg text-on-surface">Profile</h1>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-gutter-lg pt-gutter-lg pb-24 flex flex-col gap-gutter-xl">
+
+      <!-- User Identity Card -->
+      <section aria-label="Informasi Pengguna" class="bg-surface rounded-lg border border-outline-variant p-gutter-lg shadow-sm flex items-center gap-gutter-md">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrD_c_7GYUSF1lZ8dYIuc-YiWQQB1A1PCqjWYGq5SRxGvHQqEfN7XFSP8bdO0-K_Mn2yFV89AJo4EdJPaj6RVpvVyf52MJWPKQHMwyCvQZFMg7mYEgp4jlHyof_CUHb_0c3SXrDpmi1YmpUiG6Vy29mn7feEj-WuNedyMs1Bku6M4qz9ZdIwjvcOgto5BvnSTV1-LElUmmEouC--HdboKD3YjY1REdhqnTEV23NbuOGNMGz1WA" alt="Foto Profil Rizky Pratama" class="w-16 h-16 rounded-full object-cover border-2 border-primary-container shrink-0">
+        <div class="flex-1 min-w-0">
+          <h2 class="font-headline text-title-lg text-on-surface">Rizky Pratama</h2>
+          <p class="font-body text-body-sm text-muted-text">rizky.pratama@gmail.com</p>
+          <span class="inline-flex items-center gap-1 mt-1 px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">
+            MyTrip Member
+          </span>
+        </div>
+        <button type="button" aria-label="Edit Profile" class="px-3 py-1.5 rounded-full bg-surface-container text-primary font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">
+          Edit
+        </button>
+      </section>
+
+      <!-- Account Menu List -->
+      <section aria-label="Menu Akun" class="bg-surface rounded-lg border border-outline-variant shadow-sm divide-y divide-outline-variant overflow-hidden">
+        <button type="button" class="w-full px-gutter-lg py-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-surface-container-low transition-colors duration-state-change text-left">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-10 h-10 rounded-md bg-primary-container text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" style="font-size: 20px;">person_outline</span>
+            </div>
+            <div>
+              <p class="font-title text-title-sm text-on-surface">Personal Information</p>
+              <p class="font-body text-body-sm text-muted-text">Nama, nomor HP, dan preferensi</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-muted-text" style="font-size: 20px;">chevron_right</span>
+        </button>
+
+        <a href="../my-trip/MyTrip.html" class="w-full px-gutter-lg py-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-surface-container-low transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-10 h-10 rounded-md bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" style="font-size: 20px;">confirmation_number</span>
+            </div>
+            <div>
+              <p class="font-title text-title-sm text-on-surface">My Bookings</p>
+              <p class="font-body text-body-sm text-muted-text">Riwayat dan tiket perjalanan</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-muted-text" style="font-size: 20px;">chevron_right</span>
+        </a>
+
+        <button type="button" class="w-full px-gutter-lg py-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-surface-container-low transition-colors duration-state-change text-left">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-10 h-10 rounded-md bg-primary-container text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" style="font-size: 20px;">help_outline</span>
+            </div>
+            <div>
+              <p class="font-title text-title-sm text-on-surface">Help Center</p>
+              <p class="font-body text-body-sm text-muted-text">FAQ dan panduan wisata</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-muted-text" style="font-size: 20px;">chevron_right</span>
+        </button>
+
+        <button type="button" class="w-full px-gutter-lg py-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-surface-container-low transition-colors duration-state-change text-left">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-10 h-10 rounded-md bg-surface-container text-on-surface-variant flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" style="font-size: 20px;">info</span>
+            </div>
+            <div>
+              <p class="font-title text-title-sm text-on-surface">About MyTrip</p>
+              <p class="font-body text-body-sm text-muted-text">Versi 1.0.0 • Explore More, Travel Better.</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-muted-text" style="font-size: 20px;">chevron_right</span>
+        </button>
+      </section>
+
+      <!-- Logout Button -->
+      <button type="button" class="w-full py-3.5 rounded-lg bg-error-container text-on-error-container font-label text-label-lg flex items-center justify-center gap-gutter-sm hover:bg-error hover:text-on-error transition-colors duration-state-change">
+        <span class="material-symbols-outlined" style="font-size: 20px;">logout</span>
+        <span>Logout</span>
+      </button>
+
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav aria-label="Navigasi Utama" class="fixed bottom-0 inset-x-0 max-w-md mx-auto z-30 bg-surface border-t border-outline-variant shadow-[0_-4px_16px_rgba(23,43,77,0.06)] px-2 py-2 grid grid-cols-5 items-center">
+      <a href="../home/Home.html" class="flex flex-col items-center gap-0.5 py-1 text-muted-text hover:text-on-surface">
+        <span class="material-symbols-outlined" style="font-size: 22px;">home</span>
+        <span class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="../explore/Explore.html" class="flex flex-col items-center gap-0.5 py-1 text-muted-text hover:text-on-surface">
+        <span class="material-symbols-outlined" style="font-size: 22px;">explore</span>
+        <span class="font-label text-label-sm">Explore</span>
+      </a>
+      <a href="../wishlist/Wishlist.html" class="flex flex-col items-center gap-0.5 py-1 text-muted-text hover:text-on-surface">
+        <span class="material-symbols-outlined" style="font-size: 22px;">favorite</span>
+        <span class="font-label text-label-sm">Wishlist</span>
+      </a>
+      <a href="../my-trip/MyTrip.html" class="flex flex-col items-center gap-0.5 py-1 text-muted-text hover:text-on-surface">
+        <span class="material-symbols-outlined" style="font-size: 22px;">luggage</span>
+        <span class="font-label text-label-sm">My Trip</span>
+      </a>
+      <a href="../profile/Profile.html" aria-current="page" class="flex flex-col items-center gap-0.5 py-1 text-primary">
+        <span class="material-symbols-outlined" style="font-size: 22px; font-variation-settings: &#39;FILL&#39; 1;">person</span>
+        <span class="font-label text-label-sm font-semibold">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+</body></html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyTrip — Wishlist</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-blue': '#1677E8',
+        'primary': '#0F62C9',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F2FD',
+        'on-primary-container': '#002F65',
+        'secondary': '#00B8D9',
+        'on-secondary': '#001F27',
+        'secondary-container': '#D9F5FF',
+        'on-secondary-container': '#003641',
+        'background': '#F5F8FC',
+        'on-background': '#172B4D',
+        'surface': '#FFFFFF',
+        'on-surface': '#172B4D',
+        'surface-container': '#EFF4FA',
+        'surface-container-low': '#F8FAFD',
+        'on-surface-variant': '#4E5D73',
+        'muted-text': '#5A687C',
+        'outline': '#D5DFEC',
+        'outline-variant': '#E6ECF5',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#F59E0B',
+        'on-warning': '#172B4D',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-background flex flex-col relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-surface px-gutter-lg pt-gutter-lg pb-gutter-lg border-b border-outline-variant flex items-center justify-between">
+      <div>
+        <h1 class="font-headline text-headline-lg text-on-surface">Wishlist</h1>
+        <p id="wishlist-count" class="font-body text-body-sm text-muted-text">3 destinasi tersimpan</p>
+      </div>
+      <span class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Favoritmu</span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-gutter-lg pt-gutter-lg pb-24 flex flex-col gap-gutter-md">
+
+      <!-- Saved Cards Container -->
+      <div id="wishlist-items" class="flex flex-col gap-gutter-md">
+        <!-- Card 1 -->
+        <article class="wishlist-card bg-surface rounded-lg border border-outline-variant overflow-hidden shadow-sm flex items-stretch">
+          <a href="../destination-detail/DestinationDetail.html" class="w-28 shrink-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDTe1lqfQZt516_i35sWX3Q0rQ6LuY3M0oT-N1kpnJJPgdDiV4nIH_5MKdnAG0yJpQ2t5PnqGhLzwxJCLJ43bDftWqQwL47dwFh1PfBtfCsGo16vBctVi2UuNmBwhEZOveO4bbgrs2BbDx7F1uBLm6RHGWuy0XqRZjxUELZxLmbI3Yyh_LNgstCuYGMmyR8c3qeh_HaakAcISjQfOQVBBQsR6T4eu-OeXCIEXR_5nkku5k" alt="Candi Borobudur" class="w-full h-full object-cover">
+          </a>
+          <div class="flex-1 p-3.5 flex flex-col justify-between gap-2">
+            <div class="flex items-start justify-between gap-2">
+              <a href="../destination-detail/DestinationDetail.html" class="flex-1">
+                <h2 class="font-title text-title-md text-on-surface hover:text-primary">Candi Borobudur</h2>
+                <p class="font-body text-body-sm text-muted-text flex items-center gap-1 mt-0.5">
+                  <span class="material-symbols-outlined text-primary" style="font-size: 14px;">location_on</span>
+                  Magelang, Jawa Tengah
+                </p>
+              </a>
+              <button type="button" aria-label="Hapus dari wishlist" class="remove-btn w-8 h-8 rounded-full bg-error-container text-error flex items-center justify-center hover:bg-error hover:text-on-error transition-colors duration-state-change">
+                <span class="material-symbols-outlined" style="font-size: 18px; font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+              </button>
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <span class="inline-flex items-center gap-1 font-label text-label-sm text-on-surface">
+                <span class="material-symbols-outlined text-warning" style="font-size: 14px; font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                4.9
+              </span>
+              <span class="font-title text-title-sm text-primary tabular-nums">Rp 50.000</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="wishlist-card bg-surface rounded-lg border border-outline-variant overflow-hidden shadow-sm flex items-stretch">
+          <a href="../destination-detail/DestinationDetail.html" class="w-28 shrink-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBMX6Cwugkf3xlw898veTUjFo_MHBJd6IYbxRsEgaOhSzpdMS-NpGNZL2tyyG41WhTC6mv-MLMg8aAYfAEzCwO_Rgh2FQ3bJcba0owVO1QqlJ5p7-OZU4G_thXzUMaKEtDf2XeEn8G5AAC_BerjReUlq4FUkcfkTY2lxz-SsNZkk6kYDnhENws9O7jpQlHmpspIk_T4sYsjWWu-yKM-YwFvldk_Dofb10-x1qPjO79EkyPn" alt="Raja Ampat" class="w-full h-full object-cover">
+          </a>
+          <div class="flex-1 p-3.5 flex flex-col justify-between gap-2">
+            <div class="flex items-start justify-between gap-2">
+              <a href="../destination-detail/DestinationDetail.html" class="flex-1">
+                <h2 class="font-title text-title-md text-on-surface hover:text-primary">Raja Ampat</h2>
+                <p class="font-body text-body-sm text-muted-text flex items-center gap-1 mt-0.5">
+                  <span class="material-symbols-outlined text-primary" style="font-size: 14px;">location_on</span>
+                  Papua Barat Daya
+                </p>
+              </a>
+              <button type="button" aria-label="Hapus dari wishlist" class="remove-btn w-8 h-8 rounded-full bg-error-container text-error flex items-center justify-center hover:bg-error hover:text-on-error transition-colors duration-state-change">
+                <span class="material-symbols-outlined" style="font-size: 18px; font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+              </button>
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <span class="inline-flex items-center gap-1 font-label text-label-sm text-on-surface">
+                <span class="material-symbols-outlined text-warning" style="font-size: 14px; font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                4.9
+              </span>
+              <span class="font-title text-title-sm text-primary tabular-nums">Rp 350.000</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="wishlist-card bg-surface rounded-lg border border-outline-variant overflow-hidden shadow-sm flex items-stretch">
+          <a href="../destination-detail/DestinationDetail.html" class="w-28 shrink-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDrfnD9dAw9PG1KH6_Wy5BxxHZz5zW5tfwETgYDisqO2tw95klcVk5fnSdGQv4JEha70dAtIdy5hyYX4Xz_lPlh_wtZzxcT3eAMjVQsRHeLJlVGb_Tpz42rCuffp4WbDpkPydmA_jPVVKexLpKX3lrGKiqL04q5j_O80CxN1yhL9xdN36avTO4Jqz5yh_qwi-lnqiIZZ5WWFrJtg5Mrju5rUKYRVGG_hBpAyMW0l-UvkoxB" alt="Labuan Bajo" class="w-full h-full object-cover">
+          </a>
+          <div class="flex-1 p-3.5 flex flex-col justify-between gap-2">
+            <div class="flex items-start justify-between gap-2">
+              <a href="../destination-detail/DestinationDetail.html" class="flex-1">
+                <h2 class="font-title text-title-md text-on-surface hover:text-primary">Labuan Bajo</h2>
+                <p class="font-body text-body-sm text-muted-text flex items-center gap-1 mt-0.5">
+                  <span class="material-symbols-outlined text-primary" style="font-size: 14px;">location_on</span>
+                  Manggarai Barat, NTT
+                </p>
+              </a>
+              <button type="button" aria-label="Hapus dari wishlist" class="remove-btn w-8 h-8 rounded-full bg-error-container text-error flex items-center justify-center hover:bg-error hover:text-on-error transition-colors duration-state-change">
+                <span class="material-symbols-outlined" style="font-size: 18px; font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+              </button>
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <span class="inline-flex items-center gap-1 font-label text-label-sm text-on-surface">
+                <span class="material-symbols-outlined text-warning" style="font-size: 14px; font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                4.9
+              </span>
+              <span class="font-title text-title-sm text-primary tabular-nums">Rp 250.000</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Empty State (shown when all items removed) -->
+      <section id="wishlist-empty" class="hidden flex-1 flex flex-col items-center justify-center text-center py-12 px-gutter-lg gap-gutter-md">
+        <div class="w-20 h-20 rounded-full bg-primary-container text-primary flex items-center justify-center">
+          <span class="material-symbols-outlined" style="font-size: 36px;">favorite_border</span>
+        </div>
+        <h2 class="font-headline text-headline-md text-on-surface">Wishlist Masih Kosong</h2>
+        <p class="font-body text-body-md text-muted-text max-w-xs text-pretty">Simpan destinasi impianmu di sini agar mudah dipesan nanti.</p>
+        <a href="../explore/Explore.html" class="mt-2 inline-flex items-center justify-center px-6 py-3 rounded-lg bg-primary text-on-primary font-label text-label-lg shadow-sm">
+          Jelajahi Destinasi
+        </a>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav aria-label="Navigasi Utama" class="fixed bottom-0 inset-x-0 max-w-md mx-auto z-30 bg-surface border-t border-outline-variant shadow-[0_-4px_16px_rgba(23,43,77,0.06)] px-2 py-2 grid grid-cols-5 items-center">
+      <a href="../home/Home.html" class="flex flex-col items-center gap-0.5 py-1 text-muted-text hover:text-on-surface">
+        <span class="material-symbols-outlined" style="font-size: 22px;">home</span>
+        <span class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="../explore/Explore.html" class="flex flex-col items-center gap-0.5 py-1 text-muted-text hover:text-on-surface">
+        <span class="material-symbols-outlined" style="font-size: 22px;">explore</span>
+        <span class="font-label text-label-sm">Explore</span>
+      </a>
+      <a href="../wishlist/Wishlist.html" aria-current="page" class="flex flex-col items-center gap-0.5 py-1 text-primary">
+        <span class="material-symbols-outlined" style="font-size: 22px; font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+        <span class="font-label text-label-sm font-semibold">Wishlist</span>
+      </a>
+      <a href="../my-trip/MyTrip.html" class="flex flex-col items-center gap-0.5 py-1 text-muted-text hover:text-on-surface">
+        <span class="material-symbols-outlined" style="font-size: 22px;">luggage</span>
+        <span class="font-label text-label-sm">My Trip</span>
+      </a>
+      <a href="../profile/Profile.html" class="flex flex-col items-center gap-0.5 py-1 text-muted-text hover:text-on-surface">
+        <span class="material-symbols-outlined" style="font-size: 22px;">person</span>
+        <span class="font-label text-label-sm">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const container = document.getElementById('wishlist-items');
+      const empty = document.getElementById('wishlist-empty');
+      const count = document.getElementById('wishlist-count');
+
+      document.querySelectorAll('.remove-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          btn.closest('.wishlist-card').remove();
+          const remaining = container.querySelectorAll('.wishlist-card').length;
+          count.textContent = `${remaining} destinasi tersimpan`;
+          if (remaining === 0) {
+            container.classList.add('hidden');
+            empty.classList.remove('hidden');
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

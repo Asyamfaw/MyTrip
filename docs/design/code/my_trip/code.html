@@ -1,0 +1,291 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyTrip — My Trip</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-blue': '#1677E8',
+        'primary': '#0F62C9',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F2FD',
+        'on-primary-container': '#002F65',
+        'secondary': '#00B8D9',
+        'on-secondary': '#001F27',
+        'secondary-container': '#D9F5FF',
+        'on-secondary-container': '#003641',
+        'background': '#F5F8FC',
+        'on-background': '#172B4D',
+        'surface': '#FFFFFF',
+        'on-surface': '#172B4D',
+        'surface-container': '#EFF4FA',
+        'surface-container-low': '#F8FAFD',
+        'on-surface-variant': '#4E5D73',
+        'muted-text': '#5A687C',
+        'outline': '#D5DFEC',
+        'outline-variant': '#E6ECF5',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#F59E0B',
+        'on-warning': '#172B4D',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-background flex flex-col relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-surface px-gutter-lg pt-gutter-lg pb-gutter-md border-b border-outline-variant sticky top-0 z-20">
+      <h1 class="font-headline text-headline-lg text-on-surface mb-gutter-md">My Trip</h1>
+
+      <!-- Status Filter Tabs -->
+      <div class="grid grid-cols-3 gap-gutter-sm bg-surface-container p-1 rounded-lg">
+        <button type="button" data-status="Upcoming" class="status-tab py-2 rounded-md bg-surface text-primary font-label text-label-md shadow-sm">Upcoming</button>
+        <button type="button" data-status="Completed" class="status-tab py-2 rounded-md text-on-surface-variant font-label text-label-md">Completed</button>
+        <button type="button" data-status="Cancelled" class="status-tab py-2 rounded-md text-on-surface-variant font-label text-label-md">Cancelled</button>
+      </div>
+    </header>
+
+    <!-- Main Bookings List -->
+    <main class="flex-1 px-gutter-lg pt-gutter-lg pb-24 flex flex-col gap-gutter-md">
+
+      <!-- Upcoming Card 1 -->
+      <article data-status="Upcoming" class="trip-card bg-surface rounded-lg border border-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-2 pb-gutter-sm border-b border-outline-variant">
+          <span class="font-mono text-mono-md text-muted-text">MYT-2026-8492</span>
+          <span class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Upcoming</span>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDTe1lqfQZt516_i35sWX3Q0rQ6LuY3M0oT-N1kpnJJPgdDiV4nIH_5MKdnAG0yJpQ2t5PnqGhLzwxJCLJ43bDftWqQwL47dwFh1PfBtfCsGo16vBctVi2UuNmBwhEZOveO4bbgrs2BbDx7F1uBLm6RHGWuy0XqRZjxUELZxLmbI3Yyh_LNgstCuYGMmyR8c3qeh_HaakAcISjQfOQVBBQsR6T4eu-OeXCIEXR_5nkku5k" alt="Candi Borobudur" class="w-20 h-20 rounded-md object-cover shrink-0">
+          <div class="flex-1 flex flex-col gap-1">
+            <h2 class="font-title text-title-md text-on-surface">Candi Borobudur</h2>
+            <p class="font-body text-body-sm text-muted-text flex items-center gap-1">
+              <span class="material-symbols-outlined text-primary" style="font-size: 14px;">calendar_today</span>
+              20 Des 2026
+            </p>
+            <p class="font-body text-body-sm text-muted-text flex items-center gap-1">
+              <span class="material-symbols-outlined text-primary" style="font-size: 14px;">group</span>
+              2 Pengunjung
+            </p>
+          </div>
+        </div>
+        <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+          <div>
+            <span class="font-body text-label-sm text-muted-text block">Total Pembayaran</span>
+            <span class="font-title text-title-md text-primary tabular-nums">Rp 105.000</span>
+          </div>
+          <a href="../destination-detail/DestinationDetail.html" class="px-4 py-2 rounded-md bg-primary-container text-on-primary-container font-label text-label-md hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+            Lihat Detail
+          </a>
+        </div>
+      </article>
+
+      <!-- Upcoming Card 2 -->
+      <article data-status="Upcoming" class="trip-card bg-surface rounded-lg border border-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-2 pb-gutter-sm border-b border-outline-variant">
+          <span class="font-mono text-mono-md text-muted-text">MYT-2026-8310</span>
+          <span class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Upcoming</span>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAsuf_NiWVY_-liEleveXBCKj0LTTwIqR-jbHHSjvJHs-U04MKEZQeEY7MhA6aESydCSjXapNe5qiU62ZYVfDGw50f0IsQrxnfuE_xQ0lxSpf3UnEjo8q5kQJAguAfHESt7CmLgjEk_CeMAu0SCNXvwleoWCrYFG86blMS4M-2wXId8V22bk8n0-MbF2sBn8lEXQ2sb8ENFJZ0jY1fpDQrxkuTgWdUtPA6qg9Cnbg" alt="Gunung Bromo" class="w-20 h-20 rounded-md object-cover shrink-0">
+          <div class="flex-1 flex flex-col gap-1">
+            <h2 class="font-title text-title-md text-on-surface">Gunung Bromo</h2>
+            <p class="font-body text-body-sm text-muted-text flex items-center gap-1">
+              <span class="material-symbols-outlined text-primary" style="font-size: 14px;">calendar_today</span>
+              28 Des 2026
+            </p>
+            <p class="font-body text-body-sm text-muted-text flex items-center gap-1">
+              <span class="material-symbols-outlined text-primary" style="font-size: 14px;">group</span>
+              3 Pengunjung
+            </p>
+          </div>
+        </div>
+        <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+          <div>
+            <span class="font-body text-label-sm text-muted-text block">Total Pembayaran</span>
+            <span class="font-title text-title-md text-primary tabular-nums">Rp 455.000</span>
+          </div>
+          <a href="../destination-detail/DestinationDetail.html" class="px-4 py-2 rounded-md bg-primary-container text-on-primary-container font-label text-label-md hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+            Lihat Detail
+          </a>
+        </div>
+      </article>
+
+      <!-- Completed Card (hidden by default) -->
+      <article data-status="Completed" class="trip-card hidden bg-surface rounded-lg border border-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-2 pb-gutter-sm border-b border-outline-variant">
+          <span class="font-mono text-mono-md text-muted-text">MYT-2026-7904</span>
+          <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Completed</span>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrA4GnRlUs9VFykYMHkeUp25doeDdvbqO3I6wM_veV8q2JHI2-FvZSAU-0pcWKxF9tKjlrYadp2iM_fi6QHZJX3sO4V_lht2igd7jeXre_qZpW4VlpDhA39J7QBk1V-nABCIrs5aiHcUHeROzNeOFrRJ-7hVdPFBX61pLaKAT4YeTs81hB3vaklJRl8FnvWcYnYHlz3x1UpoHTUaE3UknsNjue92-PZxkMboYlb84SrtRA" alt="Pantai Kuta" class="w-20 h-20 rounded-md object-cover shrink-0">
+          <div class="flex-1 flex flex-col gap-1">
+            <h2 class="font-title text-title-md text-on-surface">Pantai Kuta</h2>
+            <p class="font-body text-body-sm text-muted-text flex items-center gap-1">
+              <span class="material-symbols-outlined text-primary" style="font-size: 14px;">calendar_today</span>
+              10 Nov 2026
+            </p>
+            <p class="font-body text-body-sm text-muted-text flex items-center gap-1">
+              <span class="material-symbols-outlined text-primary" style="font-size: 14px;">group</span>
+              2 Pengunjung
+            </p>
+          </div>
+        </div>
+        <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+          <div>
+            <span class="font-body text-label-sm text-muted-text block">Total Pembayaran</span>
+            <span class="font-title text-title-md text-primary tabular-nums">Rp 55.000</span>
+          </div>
+          <a href="../destination-detail/DestinationDetail.html" class="px-4 py-2 rounded-md bg-primary-container text-on-primary-container font-label text-label-md">
+            Lihat Detail
+          </a>
+        </div>
+      </article>
+
+      <!-- Empty State for Cancelled -->
+      <section id="trip-empty" class="hidden flex-1 flex flex-col items-center justify-center text-center py-12 px-gutter-lg gap-gutter-md">
+        <div class="w-20 h-20 rounded-full bg-primary-container text-primary flex items-center justify-center">
+          <span class="material-symbols-outlined" style="font-size: 36px;">luggage</span>
+        </div>
+        <h2 class="font-headline text-headline-md text-on-surface">Belum Ada Perjalanan</h2>
+        <p class="font-body text-body-md text-muted-text max-w-xs text-pretty">Tidak ada pemesanan pada status ini. Yuk rencanakan liburanmu!</p>
+        <a href="../explore/Explore.html" class="mt-2 inline-flex items-center justify-center px-6 py-3 rounded-lg bg-primary text-on-primary font-label text-label-lg shadow-sm">
+          Cari Destinasi
+        </a>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav aria-label="Navigasi Utama" class="fixed bottom-0 inset-x-0 max-w-md mx-auto z-30 bg-surface border-t border-outline-variant shadow-[0_-4px_16px_rgba(23,43,77,0.06)] px-2 py-2 grid grid-cols-5 items-center">
+      <a href="../home/Home.html" class="flex flex-col items-center gap-0.5 py-1 text-muted-text hover:text-on-surface">
+        <span class="material-symbols-outlined" style="font-size: 22px;">home</span>
+        <span class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="../explore/Explore.html" class="flex flex-col items-center gap-0.5 py-1 text-muted-text hover:text-on-surface">
+        <span class="material-symbols-outlined" style="font-size: 22px;">explore</span>
+        <span class="font-label text-label-sm">Explore</span>
+      </a>
+      <a href="../wishlist/Wishlist.html" class="flex flex-col items-center gap-0.5 py-1 text-muted-text hover:text-on-surface">
+        <span class="material-symbols-outlined" style="font-size: 22px;">favorite</span>
+        <span class="font-label text-label-sm">Wishlist</span>
+      </a>
+      <a href="../my-trip/MyTrip.html" aria-current="page" class="flex flex-col items-center gap-0.5 py-1 text-primary">
+        <span class="material-symbols-outlined" style="font-size: 22px; font-variation-settings: &#39;FILL&#39; 1;">luggage</span>
+        <span class="font-label text-label-sm font-semibold">My Trip</span>
+      </a>
+      <a href="../profile/Profile.html" class="flex flex-col items-center gap-0.5 py-1 text-muted-text hover:text-on-surface">
+        <span class="material-symbols-outlined" style="font-size: 22px;">person</span>
+        <span class="font-label text-label-sm">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.status-tab');
+      const cards = document.querySelectorAll('.trip-card');
+      const empty = document.getElementById('trip-empty');
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.status;
+          tabs.forEach((t) => {
+            const active = t === tab;
+            t.className = active
+              ? 'status-tab py-2 rounded-md bg-surface text-brand-blue font-label text-label-md shadow-sm'
+              : 'status-tab py-2 rounded-md text-on-surface-variant font-label text-label-md';
+          });
+          let count = 0;
+          cards.forEach((c) => {
+            const show = c.dataset.status === target;
+            c.classList.toggle('hidden', !show);
+            if (show) count++;
+          });
+          empty.classList.toggle('hidden', count > 0);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

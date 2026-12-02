@@ -1,274 +1,201 @@
-# AGENTS.md — MyTrip Development Guidelines
+# AGENTS.md — MyTrip Flutter Project
 
-This document defines the development standards, architectural rules, coding conventions, and workflow instructions for AI coding agents working on the MyTrip Flutter project.
+## 1. Project Context
 
-All instructions in this document must be followed throughout development.
+You are working on **MyTrip**, an Android tourism application built with Flutter and Dart.
 
----
+Tagline: **Explore More, Travel Better.**
 
-# 1. Project Context
+MyTrip allows users to:
+- Discover Indonesian tourist destinations.
+- Search and filter destinations.
+- Save favorite destinations.
+- Simulate tourist destination bookings.
+- View their booking history.
 
-**Project:** MyTrip  
-**Platform:** Android  
-**Framework:** Flutter  
-**Language:** Dart  
-**Application Type:** Travel & Tourism  
-**Architecture:** Frontend Only  
-**State Management:** ChangeNotifier  
-**UI Foundation:** Material 3  
-**Design Reference:** Google Stitch  
-**Product Requirements:** See PRD.md
+The application is frontend-only.
 
-MyTrip is a tourism application that allows users to discover destinations, explore travel information, manage favorite destinations, and simulate ticket bookings.
+Read `docs/PRD.md` and `docs/mytrip_design_system.md` before implementing features.
 
-The application uses local dummy data and does not require a backend.
+Use the Google Stitch design files as the primary UI reference.
 
-Before implementing any feature, read and follow `PRD.md`.
+## 2. Core Technical Rules
 
----
-
-# 2. General Development Principles
-
-1. Prioritize functionality, maintainability, and UI consistency.
-2. Follow the approved Google Stitch design references.
-3. Do not introduce unnecessary complexity.
-4. Prefer reusable widgets over duplicated UI code.
-5. Keep business logic separate from presentation.
-6. Use clear and descriptive naming conventions.
-7. Do not implement features outside the agreed project scope without approval.
-8. Do not introduce backend services.
-9. Do not fabricate successful implementation or testing results.
-10. Always verify changes before declaring a task complete.
-
-The application must remain suitable for a short academic project deadline.
-
----
-
-# 3. Technology Restrictions
-
-Use the following technologies:
+Technology stack:
 
 - Flutter.
 - Dart.
-- Material 3.
 - ChangeNotifier.
 - ListenableBuilder.
 - Navigator.
-- Google Fonts.
-- Lucide Icons, if included in project dependencies.
+- Local JSON data.
+- External image URLs.
 
-Avoid introducing:
+Strict restrictions:
 
-- Firebase.
-- Supabase.
-- REST API integrations.
-- Backend services.
-- Payment gateways.
-- Unnecessary state management frameworks.
-- Complex dependency injection.
-- Unnecessary architectural abstractions.
+- Do not create a backend.
+- Do not use Firebase.
+- Do not introduce a database.
+- Do not integrate external destination APIs.
+- Do not implement real payment processing.
+- Do not create authentication services.
+- Do not store destination photographs as local assets.
+- Do not hardcode the main destination dataset inside UI widgets.
 
-Do not install new dependencies without checking whether Flutter's built-in capabilities or existing packages can solve the requirement.
+Keep the implementation simple and suitable for a school project with a short deadline.
 
-Before adding a package:
+## 3. Data Architecture
 
-1. Explain why it is necessary.
-2. Check compatibility with the existing Flutter project.
-3. Avoid packages that introduce unnecessary complexity.
-4. Keep dependency versions compatible with the current project.
+### 3.1 Local JSON
 
-Never modify `pubspec.yaml` unnecessarily.
+All destination and category data must be stored in local JSON files.
 
----
-
-# 4. Project Architecture
-
-Follow the feature-based folder structure below:
+Required files:
 
 ```text
-lib/
-├── main.dart
-│
-├── models/
-│   ├── destination.dart
-│   └── booking.dart
-│
-├── data/
-│   ├── dummy_destinations.dart
-│   └── dummy_categories.dart
-│
-├── controllers/
-│   └── app_controller.dart
-│
-├── theme/
-│   ├── app_colors.dart
-│   ├── app_text_styles.dart
-│   └── app_theme.dart
-│
-├── navigation/
-│   └── main_navigation.dart
-│
-├── screens/
-│   ├── home/
-│   ├── explore/
-│   ├── wishlist/
-│   ├── my_trip/
-│   ├── profile/
-│   ├── destination_detail/
-│   ├── booking/
-│   └── booking_success/
-│
-└── widgets/
-    ├── destination_card.dart
-    ├── category_item.dart
-    ├── search_bar.dart
-    └── primary_button.dart
+assets/
+└── data/
+    ├── destinations.json
+    └── categories.json
 ```
 
-Additional folders and files may be created when necessary, provided the overall structure remains organized.
+Register these files in `pubspec.yaml`:
 
-Do not put the entire application inside `main.dart`.
+```yaml
+flutter:
+  assets:
+    - assets/data/destinations.json
+    - assets/data/categories.json
+```
 
-Do not create unnecessarily nested folders for simple widgets.
+### 3.2 Destination Model
 
----
+Create `lib/models/destination.dart`.
 
-# 5. Design System Guidelines
+The model should contain:
 
-## 5.1 Design Direction
+- id
+- name
+- location
+- category
+- rating
+- reviewCount
+- price
+- imageUrl
+- description
+- openingHours
+- highlights
 
-Follow the approved Hybrid Travel UI direction.
+Requirements:
 
-References:
+- Implement `Destination.fromJson()`.
+- Implement `Destination.toJson()` if needed.
+- Use appropriate Dart types.
+- Handle missing or invalid JSON values safely.
 
-- Traveloka for navigation structure, search, categories, and information hierarchy.
-- Agoda for destination photography, destination cards, and exploration layouts.
-- MyTrip for its own visual identity.
+### 3.3 Category Model
 
-The final implementation must follow the approved Google Stitch designs.
+Create a category model if required.
 
-Do not blindly reproduce the reference applications.
+Category data must be loaded from `categories.json`.
 
-## 5.2 Color Palette
+Do not duplicate category definitions in multiple widgets.
 
-Use centralized color tokens.
+### 3.4 Repository
+
+Create a repository responsible for loading local JSON data.
+
+Suggested file:
+
+`lib/data/destination_repository.dart`
+
+Responsibilities:
+
+- Load `destinations.json` using `rootBundle.loadString()`.
+- Decode JSON using `dart:convert`.
+- Convert JSON objects into `Destination` instances.
+- Load category data from `categories.json`.
+- Handle parsing and loading errors.
+
+The UI must not read or parse JSON directly.
+
+Use asynchronous loading where appropriate.
+
+## 4. Image Handling
+
+All destination photographs must use external URLs stored in the `imageUrl` field.
+
+Use Flutter `Image.network()` or a reusable image widget.
+
+Example:
 
 ```dart
-class AppColors {
-  static const primary = Color(0xFF1677E8);
-  static const secondary = Color(0xFF00B8D9);
+Image.network(
+  destination.imageUrl,
+  fit: BoxFit.cover,
+  width: double.infinity,
+  height: 200,
+  loadingBuilder: (context, child, progress) {
+    if (progress == null) return child;
 
-  static const background = Color(0xFFF5F8FC);
-  static const surface = Color(0xFFFFFFFF);
-
-  static const textPrimary = Color(0xFF172B4D);
-  static const textSecondary = Color(0xFF8492A6);
-
-  static const success = Color(0xFF16A34A);
-  static const warning = Color(0xFFF59E0B);
-  static const error = Color(0xFFDC2626);
-}
+    return const Center(
+      child: CircularProgressIndicator(),
+    );
+  },
+  errorBuilder: (context, error, stackTrace) {
+    return const Center(
+      child: Icon(Icons.image_not_supported),
+    );
+  },
+)
 ```
 
-Do not scatter hardcoded colors throughout the application.
+Requirements:
 
-If a design requires a different color, define it in the theme system.
+- Always provide an error placeholder.
+- Provide a loading placeholder.
+- Use appropriate image dimensions.
+- Use `BoxFit.cover` for destination cards.
+- Do not use hardcoded destination image paths.
+- Do not add destination photographs to `assets/images/`.
+- Do not assume external image URLs are always available.
 
-## 5.3 Typography
+Only use image URLs that are valid and permitted for external embedding.
 
-Use the typography system defined in `app_text_styles.dart`.
+## 5. State Management
 
-Preferred fonts:
+Use `ChangeNotifier` and `ListenableBuilder`.
 
-- Poppins.
-- Inter.
+Create:
 
-Use consistent font weights and sizes.
+`lib/controllers/app_controller.dart`
 
-Avoid arbitrary font styling on individual pages.
+The controller should manage:
 
-## 5.4 Component Standards
+- Destination data.
+- Category data.
+- Search query.
+- Selected category.
+- Wishlist.
+- Booking records.
+- User profile.
 
-Create reusable components for:
+Requirements:
 
-- Primary buttons.
-- Destination cards.
-- Search bars.
-- Category items.
-- Section headers.
-- Rating indicators.
-- Empty states.
-- Booking information cards.
+- Keep business logic outside widgets.
+- Notify listeners after relevant state changes.
+- Avoid unnecessary duplicate state.
+- Keep widgets focused on presentation.
 
-Maintain consistent:
+Wishlist and booking data should remain in memory for the initial implementation.
 
-- Padding.
-- Spacing.
-- Border radius.
-- Typography.
-- Icon sizing.
-- Card styling.
+Do not introduce persistent storage unless explicitly requested.
 
-## 5.5 Responsive UI
+## 6. Navigation
 
-- Use `SafeArea` where appropriate.
-- Use `SingleChildScrollView` or `ListView` for scrollable content.
-- Avoid fixed heights for dynamic content.
-- Use `Expanded` and `Flexible` appropriately.
-- Avoid `RenderFlex overflow`.
-- Test common Android screen sizes.
-- Respect system navigation and status bars.
+Use Flutter `Navigator`.
 
----
-
-# 6. State Management Rules
-
-Use one shared `AppController` based on `ChangeNotifier`.
-
-The controller is responsible for:
-
-- Wishlist management.
-- Destination searching.
-- Category filtering.
-- Booking creation.
-- Booking history.
-- Profile state where required.
-
-Use `ListenableBuilder` to update widgets when the controller changes.
-
-Example controller interface:
-
-```dart
-class AppController extends ChangeNotifier {
-  void toggleWishlist(Destination destination);
-
-  bool isFavorite(String destinationId);
-
-  void addBooking(Booking booking);
-
-  void cancelBooking(String bookingId);
-
-  List<Destination> searchDestinations(String query);
-}
-```
-
-The actual implementation may include additional methods when needed.
-
-Important rules:
-
-1. Do not create multiple independent wishlist states.
-2. Do not duplicate booking data between pages.
-3. Do not manipulate shared state directly inside unrelated widgets.
-4. Notify listeners after relevant state changes.
-5. Keep state management simple and predictable.
-
-Use the same shared controller instance throughout the application.
-
----
-
-# 7. Navigation Rules
-
-The application has five primary navigation destinations:
+Primary bottom navigation:
 
 1. Home.
 2. Explore.
@@ -276,154 +203,124 @@ The application has five primary navigation destinations:
 4. My Trip.
 5. Profile.
 
-Use a persistent bottom navigation system for the primary pages.
-
-Use `Navigator` for secondary pages:
+Secondary screens:
 
 - Destination Detail.
 - Booking.
 - Booking Success.
 
-Navigation requirements:
+Use a consistent navigation structure.
 
-- Back navigation must work correctly.
-- Bottom navigation must remain accessible on primary pages.
-- Secondary pages must not create unnecessary duplicate navigation stacks.
-- Booking Success must provide navigation back to Home or My Trip.
-- Avoid unnecessary nested navigation.
+Avoid creating multiple unnecessary instances of the main navigation screen.
 
----
+## 7. Design System
 
-# 8. Data Management
+Follow:
 
-## 8.1 Dummy Data
+`docs/mytrip_design_system.md`
 
-All destination information must come from centralized dummy data files.
+Use the Google Stitch output as the primary visual reference.
 
-Do not hardcode destination information independently on every page.
+Color palette:
 
-Recommended minimum:
+- Primary: #1677E8
+- Secondary: #00B8D9
+- Background: #F5F8FC
+- Surface: #FFFFFF
+- Primary Text: #172B4D
+- Secondary Text: #8492A6
+- Success: #16A34A
+- Warning: #F59E0B
+- Error: #DC2626
 
-- 12 destinations.
-- 6 categories.
+Typography:
+- Poppins.
 
-Destination information must be consistent across Home, Explore, Wishlist, and Destination Detail.
+Design rules:
 
-## 8.2 Booking Data
+- Maintain consistent spacing.
+- Use reusable components.
+- Use consistent border radius.
+- Avoid unnecessary visual complexity.
+- Preserve the visual hierarchy from Stitch.
+- Ensure responsive layouts.
 
-Booking information must be generated and managed through `AppController`.
+## 8. Suggested Project Structure
 
-Every booking must have:
+Maintain this structure:
 
-- Unique booking ID.
-- Destination ID.
-- Destination name.
-- Visit date.
-- Visitor quantity.
-- Price per visitor.
-- Total price.
-- Booking status.
-- Creation timestamp.
-
-## 8.3 Data Consistency
-
-The same destination must retain its ID across every page.
-
-The same booking must be displayed consistently in Booking Success and My Trip.
-
-Avoid creating unrelated copies of the same information.
-
----
-
-# 9. Coding Standards
-
-Follow standard Dart and Flutter conventions.
-
-## Naming
-
-- Classes: PascalCase.
-- Variables: camelCase.
-- Methods: camelCase.
-- Constants: lowerCamelCase.
-- Files: snake_case.
-
-Examples:
-
-```dart
-class DestinationCard {}
-
-class AppController {}
-
-final selectedCategory = 'Nature';
-
-void toggleWishlist() {}
+```text
+MyTrip/
+├── AGENTS.md
+├── docs/
+│   ├── PRD.md
+│   └── mytrip_design_system.md
+├── assets/
+│   └── data/
+│       ├── destinations.json
+│       └── categories.json
+├── lib/
+│   ├── main.dart
+│   ├── models/
+│   │   ├── destination.dart
+│   │   └── booking.dart
+│   ├── data/
+│   │   └── destination_repository.dart
+│   ├── controllers/
+│   │   └── app_controller.dart
+│   ├── theme/
+│   │   ├── app_colors.dart
+│   │   ├── app_text_styles.dart
+│   │   └── app_theme.dart
+│   ├── navigation/
+│   │   └── main_navigation.dart
+│   ├── screens/
+│   │   ├── home/
+│   │   ├── explore/
+│   │   ├── wishlist/
+│   │   ├── my_trip/
+│   │   ├── profile/
+│   │   ├── destination_detail/
+│   │   ├── booking/
+│   │   └── booking_success/
+│   └── widgets/
+├── test/
+├── pubspec.yaml
+└── README.md
 ```
 
-## Code Quality
+You may add files when necessary, but avoid unnecessary architectural complexity.
 
-- Use `const` constructors wherever possible.
-- Specify appropriate data types.
-- Avoid unnecessary `dynamic`.
-- Avoid duplicated logic.
-- Keep widgets focused on a single responsibility.
-- Dispose controllers and animation controllers appropriately.
-- Use null safety correctly.
-- Avoid unnecessary comments.
-- Write comments when logic is not immediately obvious.
+## 9. Coding Standards
 
-## Error Handling
+- Use null safety.
+- Use clear and descriptive naming.
+- Prefer `const` widgets where possible.
+- Keep widgets small and reusable.
+- Separate UI, data, models, and business logic.
+- Avoid unnecessary dependencies.
+- Handle loading, empty, and error states.
+- Avoid duplicating business logic.
+- Run `flutter analyze` after implementation.
+- Run relevant tests after implementation.
 
-Handle:
+## 10. Implementation Phases
 
-- Empty lists.
-- Missing images.
-- Invalid form input.
-- Invalid booking data.
-- Unexpected null values.
+Follow this implementation order.
 
-Never silently ignore important errors.
+### Phase 1 — Foundation
 
----
+- Configure project structure.
+- Create app theme.
+- Create models.
+- Create local JSON files.
+- Implement destination repository.
+- Implement AppController.
+- Load and display initial destination data.
 
-# 10. Image and Asset Guidelines
+### Phase 2 — Main Navigation
 
-Use high-quality tourism images.
-
-Preferred image sources:
-
-1. Locally stored assets.
-2. Reliable image URLs for demonstration.
-
-Requirements:
-
-- Use appropriate image aspect ratios.
-- Use `BoxFit.cover` for destination photography where suitable.
-- Add loading indicators for network images.
-- Provide fallback images when image loading fails.
-- Avoid broken image placeholders.
-- Avoid unnecessarily large image assets.
-
-When local assets are used, register them correctly in `pubspec.yaml`.
-
-Do not assume that external images are permanently available.
-
----
-
-# 11. Feature Implementation Rules
-
-Implement features in a logical order:
-
-## Phase 1 — Foundation
-
-- Project setup.
-- Theme configuration.
-- Models.
-- Dummy data.
-- AppController.
-- Navigation.
-- Reusable widgets.
-
-## Phase 2 — Main Pages
+Implement:
 
 - Home.
 - Explore.
@@ -431,164 +328,89 @@ Implement features in a logical order:
 - My Trip.
 - Profile.
 
-## Phase 3 — Secondary Pages
+Ensure bottom navigation works correctly.
+
+### Phase 3 — Destination and Booking
+
+Implement:
 
 - Destination Detail.
 - Booking.
 - Booking Success.
 
-## Phase 4 — Integration
+Connect the screens using Navigator.
 
-- Shared state.
-- Navigation integration.
-- Search and filtering.
-- Wishlist synchronization.
-- Booking synchronization.
+### Phase 4 — Integration
 
-## Phase 5 — Testing and Finalization
+Implement and test:
 
-- UI review.
-- Navigation testing.
-- Form validation.
-- State testing.
-- Flutter analysis.
-- APK build.
+- Search.
+- Category filtering.
+- Wishlist.
+- Booking calculation.
+- Booking validation.
+- Booking history.
+- Booking status.
 
-Do not skip foundational work just to start building individual pages quickly.
+### Phase 5 — Testing and Build
 
----
+- Run Flutter analyze.
+- Run Flutter tests.
+- Test navigation.
+- Test image loading and error states.
+- Test empty states.
+- Fix layout issues.
+- Build Android APK.
 
-# 12. Testing Requirements
+## 11. Important Business Rules
 
-After implementing a feature:
+### Wishlist
 
-1. Run `flutter analyze`.
-2. Resolve errors introduced by the implementation.
-3. Run existing tests when relevant.
-4. Test navigation manually.
-5. Verify shared state.
-6. Check for layout overflow.
-7. Verify empty states.
-8. Verify form validation.
+- A destination can only appear once in the wishlist.
+- Users can add or remove destinations.
+- Wishlist changes must update all relevant screens.
 
-Do not claim that a feature works unless it has been implemented and tested.
+### Booking
 
-Do not remove existing tests just to make a test suite pass.
+- Visit date cannot be in the past.
+- Visitor quantity must be at least one.
+- Total price must be calculated automatically.
 
----
+Formula:
 
-# 13. Git and Collaboration Guidelines
+`totalPrice = pricePerVisitor * visitorQuantity`
 
-The project is maintained by one primary frontend developer.
+- Successful bookings must appear in My Trip.
+- Booking status must be represented consistently.
 
-Other team members assist with:
+### Data Consistency
 
-- Design research.
-- Destination content.
-- Asset preparation.
-- Manual testing.
-- Documentation.
-- Presentation preparation.
+- Use destination IDs to identify destinations.
+- Avoid duplicating destination information unnecessarily.
+- Use the repository as the single source of destination data.
 
-Git requirements:
+## 12. AI Agent Workflow
 
-- Use meaningful commit messages.
-- Avoid committing generated build artifacts.
-- Do not commit secrets or credentials.
-- Do not overwrite unrelated changes.
-- Review modified files before committing.
-- Keep the main branch stable.
+Before implementing a task:
 
-Suggested commit prefixes:
+1. Read this AGENTS.md.
+2. Read `docs/PRD.md`.
+3. Read `docs/mytrip_design_system.md`.
+4. Inspect the existing project structure.
+5. Inspect relevant Google Stitch design references.
+6. Identify which files need modification.
+7. Implement only the requested feature.
+8. Run relevant analysis and tests.
+9. Report completed changes and remaining issues.
 
-- `feat:` New feature.
-- `fix:` Bug fix.
-- `style:` UI or formatting changes.
-- `refactor:` Code restructuring.
-- `docs:` Documentation.
-- `chore:` Project maintenance.
+Do not rewrite unrelated files.
 
----
+Do not remove existing working features without a clear reason.
 
-# 14. AI Agent Workflow
+Do not invent requirements that conflict with the PRD.
 
-Before making any changes:
-
-1. Read `PRD.md`.
-2. Read this `AGENTS.md`.
-3. Inspect the current project structure.
-4. Inspect existing dependencies.
-5. Identify relevant existing files.
-6. Understand the current implementation.
-7. Plan the changes before editing.
-
-During implementation:
-
-- Follow the existing architecture.
-- Respect existing naming conventions.
-- Avoid unnecessary file modifications.
-- Reuse existing components.
-- Preserve working functionality.
-- Follow approved Stitch designs.
-- Do not invent additional product requirements.
-
-When implementing a page from a Stitch reference:
-
-1. Inspect the supplied design.
-2. Identify its layout and components.
-3. Identify reusable elements.
-4. Implement the layout in Flutter.
-5. Match spacing, colors, typography, and proportions.
-6. Implement all visible interactions.
-7. Verify the result.
-
-After implementation:
-
-1. Summarize created files.
-2. Summarize modified files.
-3. Explain implemented functionality.
-4. Report remaining issues.
-5. Report analysis and test results.
-6. Identify anything that still requires manual verification.
+If a requirement is unclear, ask before making major architectural changes.
 
 ---
 
-# 15. Important Restrictions
-
-NEVER:
-
-- Introduce an unrequested backend.
-- Add unnecessary packages.
-- Replace the entire architecture without approval.
-- Rewrite unrelated files.
-- Delete working features without justification.
-- Use placeholder buttons that do nothing.
-- Duplicate application-wide state.
-- Hardcode data across multiple screens.
-- Ignore Flutter analysis errors.
-- Claim successful builds without executing them.
-- Change approved design decisions without explaining why.
-
-If a requirement is unclear, inspect the PRD and existing implementation first.
-
-Ask for clarification only when an important product or technical decision cannot be reasonably determined.
-
----
-
-# 16. Definition of Done
-
-A task is complete only when:
-
-- The requested feature is implemented.
-- The UI follows the approved design.
-- Navigation and interactions work.
-- Shared data remains consistent.
-- No new critical analysis errors are introduced.
-- Existing functionality remains intact.
-- Testing results are reported accurately.
-
-The final application must satisfy the acceptance criteria defined in `PRD.md`.
-
----
-
-**End of AGENTS.md — MyTrip**
+**End of AGENTS.md**
