@@ -1,0 +1,309 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyTrip — Metode Pembayaran</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="299c3fcc1b07372a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-blue': '#1677E8',
+        'primary': '#0F62C9',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F2FD',
+        'on-primary-container': '#002F65',
+        'secondary': '#00B8D9',
+        'on-secondary': '#001F27',
+        'secondary-container': '#D9F5FF',
+        'on-secondary-container': '#003641',
+        'background': '#F5F8FC',
+        'on-background': '#172B4D',
+        'surface': '#FFFFFF',
+        'on-surface': '#172B4D',
+        'surface-container': '#EFF4FA',
+        'surface-container-low': '#F8FAFD',
+        'on-surface-variant': '#4E5D73',
+        'muted-text': '#5A687C',
+        'outline': '#D5DFEC',
+        'outline-variant': '#E6ECF5',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#F59E0B',
+        'on-warning': '#172B4D',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-background flex flex-col relative">
+
+    <!-- Top App Bar with Back Button -->
+    <header class="bg-surface px-gutter-lg py-gutter-md border-b border-outline-variant flex items-center gap-gutter-md sticky top-0 z-20">
+      <a href="../booking/Booking.html" aria-label="Kembali" class="w-10 h-10 rounded-full bg-surface-container text-on-surface flex items-center justify-center hover:bg-primary-container transition-colors duration-state-change">
+        <span class="material-symbols-outlined" style="font-size: 20px;">arrow_back</span>
+      </a>
+      <h1 class="font-headline text-headline-md text-on-surface">Metode Pembayaran</h1>
+    </header>
+
+    <!-- Main Payment Selection Content -->
+    <main class="flex-1 px-gutter-lg pt-gutter-lg pb-28 flex flex-col gap-gutter-lg">
+
+      <!-- Compact Booking Summary -->
+      <section aria-label="Ringkasan Pesanan" class="bg-surface rounded-lg border border-outline-variant p-gutter-lg shadow-sm flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <div class="w-10 h-10 rounded-md bg-primary-container text-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined" style="font-size: 20px;">confirmation_number</span>
+          </div>
+          <div class="min-w-0">
+            <h2 class="font-title text-title-sm text-on-surface">Candi Borobudur</h2>
+            <p class="font-body text-body-sm text-muted-text">20 Des 2026 • 2 Pengunjung</p>
+          </div>
+        </div>
+        <span class="font-title text-title-md text-primary tabular-nums shrink-0">Rp 105.000</span>
+      </section>
+
+      <!-- E-Wallet & QRIS -->
+      <section aria-label="E-Wallet dan QRIS" class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-title-md text-on-surface">E-Wallet &amp; QRIS</h2>
+        <div class="flex flex-col gap-gutter-sm">
+          <!-- Selected by default -->
+          <button type="button" data-method="QRIS" aria-pressed="true" class="pay-option w-full bg-surface rounded-lg border-2 border-primary p-gutter-lg shadow-sm flex items-center justify-between gap-gutter-md text-left transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-10 h-10 rounded-md bg-primary-container text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" style="font-size: 22px;">qr_code_2</span>
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-title text-title-sm text-on-surface">QRIS</span>
+                  <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Instan</span>
+                </div>
+                <p class="font-body text-body-sm text-muted-text">Scan dari semua aplikasi e-wallet &amp; bank</p>
+              </div>
+            </div>
+            <span class="radio-dot w-5 h-5 rounded-full border-2 border-primary flex items-center justify-center shrink-0">
+              <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+            </span>
+          </button>
+
+          <button type="button" data-method="GoPay" aria-pressed="false" class="pay-option w-full bg-surface rounded-lg border border-outline-variant p-gutter-lg shadow-sm flex items-center justify-between gap-gutter-md text-left hover:border-primary transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-10 h-10 rounded-md bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" style="font-size: 22px;">account_balance_wallet</span>
+              </div>
+              <div>
+                <span class="font-title text-title-sm text-on-surface block">GoPay</span>
+                <p class="font-body text-body-sm text-muted-text">Hubungkan akun GoPay untuk bayar cepat</p>
+              </div>
+            </div>
+            <span class="radio-dot w-5 h-5 rounded-full border-2 border-outline flex items-center justify-center shrink-0">
+              <span class="w-2.5 h-2.5 rounded-full bg-transparent"></span>
+            </span>
+          </button>
+
+          <button type="button" data-method="OVO" aria-pressed="false" class="pay-option w-full bg-surface rounded-lg border border-outline-variant p-gutter-lg shadow-sm flex items-center justify-between gap-gutter-md text-left hover:border-primary transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-10 h-10 rounded-md bg-primary-container text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" style="font-size: 22px;">account_balance_wallet</span>
+              </div>
+              <div>
+                <span class="font-title text-title-sm text-on-surface block">OVO</span>
+                <p class="font-body text-body-sm text-muted-text">Konfirmasi langsung via notifikasi OVO</p>
+              </div>
+            </div>
+            <span class="radio-dot w-5 h-5 rounded-full border-2 border-outline flex items-center justify-center shrink-0">
+              <span class="w-2.5 h-2.5 rounded-full bg-transparent"></span>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Virtual Account -->
+      <section aria-label="Transfer Virtual Account" class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-title-md text-on-surface">Virtual Account</h2>
+        <div class="flex flex-col gap-gutter-sm">
+          <button type="button" data-method="BCA Virtual Account" aria-pressed="false" class="pay-option w-full bg-surface rounded-lg border border-outline-variant p-gutter-lg shadow-sm flex items-center justify-between gap-gutter-md text-left hover:border-primary transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-10 h-10 rounded-md bg-surface-container text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" style="font-size: 22px;">account_balance</span>
+              </div>
+              <div>
+                <span class="font-title text-title-sm text-on-surface block">BCA Virtual Account</span>
+                <p class="font-body text-body-sm text-muted-text">Verifikasi otomatis tanpa bukti transfer</p>
+              </div>
+            </div>
+            <span class="radio-dot w-5 h-5 rounded-full border-2 border-outline flex items-center justify-center shrink-0">
+              <span class="w-2.5 h-2.5 rounded-full bg-transparent"></span>
+            </span>
+          </button>
+
+          <button type="button" data-method="Mandiri Virtual Account" aria-pressed="false" class="pay-option w-full bg-surface rounded-lg border border-outline-variant p-gutter-lg shadow-sm flex items-center justify-between gap-gutter-md text-left hover:border-primary transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-10 h-10 rounded-md bg-surface-container text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" style="font-size: 22px;">account_balance</span>
+              </div>
+              <div>
+                <span class="font-title text-title-sm text-on-surface block">Mandiri Virtual Account</span>
+                <p class="font-body text-body-sm text-muted-text">Bayar lewat Livin&#39; by Mandiri atau ATM</p>
+              </div>
+            </div>
+            <span class="radio-dot w-5 h-5 rounded-full border-2 border-outline flex items-center justify-center shrink-0">
+              <span class="w-2.5 h-2.5 rounded-full bg-transparent"></span>
+            </span>
+          </button>
+
+          <button type="button" data-method="BRI Virtual Account" aria-pressed="false" class="pay-option w-full bg-surface rounded-lg border border-outline-variant p-gutter-lg shadow-sm flex items-center justify-between gap-gutter-md text-left hover:border-primary transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-10 h-10 rounded-md bg-surface-container text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" style="font-size: 22px;">account_balance</span>
+              </div>
+              <div>
+                <span class="font-title text-title-sm text-on-surface block">BRI Virtual Account</span>
+                <p class="font-body text-body-sm text-muted-text">Bayar lewat BRImo atau ATM BRI</p>
+              </div>
+            </div>
+            <span class="radio-dot w-5 h-5 rounded-full border-2 border-outline flex items-center justify-center shrink-0">
+              <span class="w-2.5 h-2.5 rounded-full bg-transparent"></span>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Kartu Kredit / Debit -->
+      <section aria-label="Kartu Kredit atau Debit" class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-title-md text-on-surface">Kartu Kredit / Debit</h2>
+        <button type="button" data-method="Kartu Kredit / Debit" aria-pressed="false" class="pay-option w-full bg-surface rounded-lg border border-outline-variant p-gutter-lg shadow-sm flex items-center justify-between gap-gutter-md text-left hover:border-primary transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-10 h-10 rounded-md bg-surface-container text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" style="font-size: 22px;">credit_card</span>
+            </div>
+            <div>
+              <span class="font-title text-title-sm text-on-surface block">Visa / Mastercard</span>
+              <p class="font-body text-body-sm text-muted-text">Simulasi pembayaran kartu aman</p>
+            </div>
+          </div>
+          <span class="radio-dot w-5 h-5 rounded-full border-2 border-outline flex items-center justify-center shrink-0">
+            <span class="w-2.5 h-2.5 rounded-full bg-transparent"></span>
+          </span>
+        </button>
+      </section>
+
+    </main>
+
+    <!-- Fixed Bottom Payment Bar -->
+    <footer class="fixed bottom-0 inset-x-0 max-w-md mx-auto z-30 bg-surface border-t border-outline-variant shadow-[0_-4px_16px_rgba(23,43,77,0.06)] px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div>
+        <span id="selected-method-label" class="font-body text-label-sm text-muted-text block">Metode: QRIS</span>
+        <p class="font-headline text-title-lg text-primary tabular-nums">Rp 105.000</p>
+      </div>
+      <a href="../booking-success/BookingSuccess.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-brand-blue transition-colors duration-state-change">
+        <span data-design-text-token="label-lg">Bayar Sekarang</span>
+      </a>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const options = document.querySelectorAll('.pay-option');
+      const label = document.getElementById('selected-method-label');
+
+      options.forEach((opt) => {
+        opt.addEventListener('click', () => {
+          options.forEach((o) => {
+            const active = o === opt;
+            o.setAttribute('aria-pressed', active ? 'true' : 'false');
+            o.classList.toggle('border-2', active);
+            o.classList.toggle('border-primary', active);
+            o.classList.toggle('border', !active);
+            o.classList.toggle('border-outline-variant', !active);
+
+            const dotWrap = o.querySelector('.radio-dot');
+            const dotInner = dotWrap.querySelector('span');
+            dotWrap.classList.toggle('border-primary', active);
+            dotWrap.classList.toggle('border-outline', !active);
+            dotInner.classList.toggle('bg-primary', active);
+            dotInner.classList.toggle('bg-transparent', !active);
+          });
+          label.textContent = `Metode: ${opt.dataset.method}`;
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

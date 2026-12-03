@@ -1,0 +1,206 @@
+[
+  {
+    "id": "borobudur",
+    "name": "Candi Borobudur",
+    "location": "Magelang, Jawa Tengah",
+    "category": "Sejarah",
+    "rating": 4.9,
+    "reviewCount": 12450,
+    "price": 50000,
+    "imageUrl": "https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?auto=format&fit=crop&w=900&q=80",
+    "description": "Candi Buddha terbesar di dunia yang dibangun pada abad ke-9 oleh Dinasti Syailendra. Menawarkan relief bersejarah yang memukau serta panorama matahari terbit dari puncak stupa.",
+    "openingHours": "06.30 - 17.00 WIB",
+    "highlights": [
+      "Situs Warisan Dunia UNESCO",
+      "Sunrise dari puncak candi",
+      "Relief sejarah Buddha terpanjang"
+    ]
+  },
+  {
+    "id": "prambanan",
+    "name": "Candi Prambanan",
+    "location": "Sleman, Yogyakarta",
+    "category": "Sejarah",
+    "rating": 4.8,
+    "reviewCount": 9820,
+    "price": 50000,
+    "imageUrl": "https://images.unsplash.com/photo-1578469550956-0e16b69c6a3d?auto=format&fit=crop&w=900&q=80",
+    "description": "Kompleks candi Hindu terbesar di Indonesia yang didedikasikan untuk Trimurti. Terkenal dengan arsitektur menjulang setinggi 47 meter dan kisah legenda Roro Jonggrang.",
+    "openingHours": "06.30 - 17.00 WIB",
+    "highlights": [
+      "Arsitektur candi Hindu termegah",
+      "Pertunjukan Sendratari Ramayana",
+      "Taman wisata luas dan asri"
+    ]
+  },
+  {
+    "id": "kawah_ijen",
+    "name": "Kawah Ijen",
+    "location": "Banyuwangi, Jawa Timur",
+    "category": "Pegunungan",
+    "rating": 4.8,
+    "reviewCount": 7340,
+    "price": 100000,
+    "imageUrl": "https://images.unsplash.com/photo-1589309736404-2e142a2acdf0?auto=format&fit=crop&w=900&q=80",
+    "description": "Danau kawah asam terbesar di dunia yang terkenal dengan fenomena langka api biru (Blue Fire) pada dini hari serta panorama kaldera vulkanik yang dramatis.",
+    "openingHours": "02.00 - 12.00 WIB",
+    "highlights": [
+      "Fenomena langka Blue Fire",
+      "Danau kawah berwarna toska",
+      "Trekking puncak gunung berapi"
+    ]
+  },
+  {
+    "id": "gunung_bromo",
+    "name": "Gunung Bromo",
+    "location": "Probolinggo, Jawa Timur",
+    "category": "Pegunungan",
+    "rating": 4.9,
+    "reviewCount": 15200,
+    "price": 150000,
+    "imageUrl": "https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?auto=format&fit=crop&w=900&q=80",
+    "description": "Gunung berapi ikonik di Taman Nasional Bromo Tengger Semeru. Pengunjung dapat menikmati lautan pasir, Bukit Teletubbies, dan sunrise legendaris dari Penanjakan.",
+    "openingHours": "24 Jam (Terbaik 04.00 - 10.00 WIB)",
+    "highlights": [
+      "Golden Sunrise Penanjakan",
+      "Lautan Pasir Berbisik",
+      "Wisata Jeep 4x4 dan kawah aktif"
+    ]
+  },
+  {
+    "id": "raja_ampat",
+    "name": "Raja Ampat",
+    "location": "Raja Ampat, Papua Barat Daya",
+    "category": "Alam",
+    "rating": 5.0,
+    "reviewCount": 6420,
+    "price": 500000,
+    "imageUrl": "https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=900&q=80",
+    "description": "Kepulauan tropis di ujung timur Indonesia dengan keanekaragaman hayati laut tertinggi di dunia. Terkenal dengan gugusan karst Piaynemo dan spot diving kelas dunia.",
+    "openingHours": "07.00 - 18.00 WIT",
+    "highlights": [
+      "Puncak karst Piaynemo",
+      "Snorkeling & diving kelas dunia",
+      "Air laut sebening kristal"
+    ]
+  },
+  {
+    "id": "pantai_kuta",
+    "name": "Pantai Kuta",
+    "location": "Badung, Bali",
+    "category": "Pantai",
+    "rating": 4.7,
+    "reviewCount": 18900,
+    "price": 25000,
+    "imageUrl": "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=80",
+    "description": "Pantai berpasir putih paling populer di Bali yang menjadi favorit peselancar pemula dan penikmat matahari terbenam yang memukau.",
+    "openingHours": "24 Jam",
+    "highlights": [
+      "Sunset terbaik di Bali",
+      "Ombak ideal untuk belajar surfing",
+      "Dekat pusat kuliner dan belanja"
+    ]
+  },
+  {
+    "id": "tmii",
+    "name": "Taman Mini Indonesia Indah",
+    "location": "Jakarta Timur, DKI Jakarta",
+    "category": "Hiburan",
+    "rating": 4.6,
+    "reviewCount": 14100,
+    "price": 35000,
+    "imageUrl": "https://images.unsplash.com/photo-1555899434-94d1368aa7af?auto=format&fit=crop&w=900&q=80",
+    "description": "Taman rekreasi bertema budaya Indonesia yang menampilkan anjungan rumah adat dari seluruh provinsi, museum, kereta gantung, serta wahana edukasi keluarga.",
+    "openingHours": "06.00 - 17.00 WIB",
+    "highlights": [
+      "Anjungan 34+ provinsi Indonesia",
+      "Kereta gantung panorama Nusantara",
+      "Museum dan taman burung"
+    ]
+  },
+  {
+    "id": "labuan_bajo",
+    "name": "Labuan Bajo",
+    "location": "Manggarai Barat, NTT",
+    "category": "Alam",
+    "rating": 4.9,
+    "reviewCount": 8750,
+    "price": 250000,
+    "imageUrl": "https://images.unsplash.com/photo-1577717903315-1691ae25ab3f?auto=format&fit=crop&w=900&q=80",
+    "description": "Gerbang utama menuju Taman Nasional Komodo dan Pulau Padar. Menawarkan pengalaman sailing phinisi, Pink Beach, dan bertemu langsung satwa purba Komodo.",
+    "openingHours": "07.00 - 18.00 WITA",
+    "highlights": [
+      "Trekking Pulau Padar",
+      "Habitat asli Komodo",
+      "Pantai pasir merah muda (Pink Beach)"
+    ]
+  },
+  {
+    "id": "danau_toba",
+    "name": "Danau Toba",
+    "location": "Toba, Sumatera Utara",
+    "category": "Alam",
+    "rating": 4.8,
+    "reviewCount": 10300,
+    "price": 40000,
+    "imageUrl": "https://images.unsplash.com/photo-1596402184320-417e7178b2cd?auto=format&fit=crop&w=900&q=80",
+    "description": "Danau vulkanik terbesar di dunia dengan Pulau Samosir di tengahnya. Menyajikan udara sejuk pegunungan, budaya Batak yang kental, dan pemandangan bukit hijau.",
+    "openingHours": "24 Jam",
+    "highlights": [
+      "Pulau Samosir di tengah danau",
+      "Desa wisata budaya Batak",
+      "Pemandangan Bukit Holbung"
+    ]
+  },
+  {
+    "id": "malioboro",
+    "name": "Malioboro",
+    "location": "Kota Yogyakarta, DI Yogyakarta",
+    "category": "Budaya",
+    "rating": 4.7,
+    "reviewCount": 21500,
+    "price": 15000,
+    "imageUrl": "https://images.unsplash.com/photo-1584810359583-96fc3448beaa?auto=format&fit=crop&w=900&q=80",
+    "description": "Kawasan ikonik jantung Kota Yogyakarta yang memadukan wisata belanja batik, kuliner khas angkringan, seniman jalanan, serta arsitektur kolonial dan keraton.",
+    "openingHours": "24 Jam",
+    "highlights": [
+      "Sentra batik dan kerajinan Jogja",
+      "Kuliner gudeg dan angkringan malam",
+      "Dekat Keraton & Titik Nol Kilometer"
+    ]
+  },
+  {
+    "id": "tana_toraja",
+    "name": "Tana Toraja",
+    "location": "Tana Toraja, Sulawesi Selatan",
+    "category": "Budaya",
+    "rating": 4.8,
+    "reviewCount": 5120,
+    "price": 75000,
+    "imageUrl": "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=900&q=80",
+    "description": "Destinasi budaya unik di dataran tinggi Sulawesi Selatan yang terkenal dengan rumah adat Tongkonan, pemakaman tebing batu Lemo, dan tradisi leluhur yang terjaga.",
+    "openingHours": "08.00 - 17.00 WITA",
+    "highlights": [
+      "Desa adat Kete Kesu & Tongkonan",
+      "Pemakaman tebing batu Lemo",
+      "Panorama negeri di atas awan Lolai"
+    ]
+  },
+  {
+    "id": "parangtritis",
+    "name": "Pantai Parangtritis",
+    "location": "Bantul, DI Yogyakarta",
+    "category": "Pantai",
+    "rating": 4.6,
+    "reviewCount": 13400,
+    "price": 15000,
+    "imageUrl": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80",
+    "description": "Pantai selatan Jawa yang legendaris dengan garis pantai luas, gumuk pasir alami yang langka di Asia Tenggara, serta aktivitas ATV dan paralayang dari Bukit Parangendog.",
+    "openingHours": "24 Jam",
+    "highlights": [
+      "Gumuk Pasir Parangkusumo",
+      "Paralayang & ATV di tepi pantai",
+      "Panorama sunset Samudra Hindia"
+    ]
+  }
+]

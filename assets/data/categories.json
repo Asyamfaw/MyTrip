@@ -1,0 +1,32 @@
+[
+  {
+    "id": "alam",
+    "name": "Alam",
+    "icon": "landscape"
+  },
+  {
+    "id": "pantai",
+    "name": "Pantai",
+    "icon": "beach"
+  },
+  {
+    "id": "pegunungan",
+    "name": "Pegunungan",
+    "icon": "mountain"
+  },
+  {
+    "id": "sejarah",
+    "name": "Sejarah",
+    "icon": "history"
+  },
+  {
+    "id": "budaya",
+    "name": "Budaya",
+    "icon": "culture"
+  },
+  {
+    "id": "hiburan",
+    "name": "Hiburan",
+    "icon": "entertainment"
+  }
+]
